@@ -1,0 +1,32 @@
+
+{
+  "catalogo": "DPANELS",
+  "moneda": "MXN",
+  "version": 1,
+  "calibres": [
+    {
+      "id": 1,
+      "calibre": "14 AWG",
+      "seccion_mm2": 2.08,
+      "precio_metro": 8.50
+    },
+    {
+      "id": 2,
+      "calibre": "12 AWG",
+      "seccion_mm2": 3.31,
+      "precio_metro": 12.00
+    },
+    {
+      "id": 3,
+      "calibre": "10 AWG",
+      "seccion_mm2": 5.26,
+      "precio_metro": 19.50
+    },
+    {
+      "id": 4,
+      "calibre": "8 AWG",
+      "seccion_mm2": 8.37,
+      "precio_metro": 32.00
+    }
+  ]
+}
