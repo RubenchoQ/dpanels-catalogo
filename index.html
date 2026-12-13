@@ -1,1 +1,162 @@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>D'Panels | Catálogo de materiales</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #F2F1E6;
+    color: #061C23;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background: #155E52;
+    color: white;
+    padding: 22px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+h1 {
+    margin: 0;
+}
+
+.subtitulo {
+    margin-top: 8px;
+    color: #e0e8e3;
+}
+
+.contenedor {
+    max-width: 800px;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #294A56;
+    color: white;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:hover {
+    background: #F2F1E6;
+}
+
+.estado {
+    color: #155E52;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>D'PANELS</h1>
+    <div class="subtitulo">Catálogo de materiales eléctricos</div>
+</header>
+
+<div class="contenedor">
+
+    <h2>Calibres de conductores</h2>
+
+    <p>Consulta de calibres y precios por metro.</p>
+
+    <p id="estado" class="estado">Consultando catálogo...</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Calibre</th>
+                <th>Sección mm²</th>
+                <th>Precio / metro</th>
+            </tr>
+        </thead>
+
+        <tbody id="tabla">
+        </tbody>
+    </table>
+
+</div>
+
+<footer>
+    D'Panels - Sistemas fotovoltaicos
+</footer>
+
+<script>
+
+async function cargarCatalogo() {
+
+    try {
+
+        const respuesta = await fetch('calibres.json');
+
+        if (!respuesta.ok) {
+            throw new Error('No se encontró el catálogo');
+        }
+
+        const datos = await respuesta.json();
+
+        const tabla = document.getElementById('tabla');
+
+        tabla.innerHTML = '';
+
+        datos.calibres.forEach(item => {
+
+            const fila = document.createElement('tr');
+
+            fila.innerHTML = `
+                <td>${item.calibre}</td>
+                <td>${item.seccion_mm2}</td>
+                <td>$${Number(item.precio_metro).toFixed(2)} MXN</td>
+            `;
+
+            tabla.appendChild(fila);
+
+        });
+
+        document.getElementById('estado').textContent =
+            'Catálogo actualizado correctamente';
+
+    } catch (error) {
+
+        document.getElementById('estado').textContent =
+            'No se pudo cargar el catálogo.';
+
+    }
+
+}
+
+cargarCatalogo();
+
+</script>
+
+</body>
+</html>
